@@ -4,7 +4,7 @@ services:
     platform: linux/amd64
     security_opt:
       - "seccomp=unconfined"
-    restart: always
+    restart: unless-stopped
     container_name: "do-every-__INSTANCE__-db"
     ports:
       - "127.0.0.1:__DB_PORT__:3306"
@@ -29,8 +29,8 @@ services:
 
 
   web:
-    image: wolxxxy/php85:latest
-    restart: always
+    image: wolxxxy/php86:latest
+    restart: unless-stopped
     container_name: "do-every-__INSTANCE__-web"
     depends_on:
       mysql:
@@ -52,8 +52,8 @@ services:
 
 
   prod:
-    image: wolxxxy/php85-noxdebug:latest
-    restart: always
+    image: wolxxxy/php86-noxdebug:latest
+    restart: unless-stopped
     container_name: "do-every-__INSTANCE__-prod"
     depends_on:
       mysql:
@@ -74,8 +74,8 @@ services:
       - do-every-network
 
   cron:
-    image: wolxxxy/php85-cron:latest
-    restart: always
+    image: wolxxxy/php86-cron:latest
+    restart: unless-stopped
     container_name: "do-every-__INSTANCE__-cron"
     depends_on:
       mysql:
